@@ -2,58 +2,95 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090e1b"><meta name="description" content="CoinScanner AI — каталог и помощник по атрибуции монет">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>CoinScanner AI v0.4</title>
+<meta name="theme-color" content="#10131b"><link rel="manifest" href="manifest.webmanifest">
+<title>CoinScanner AI</title>
 <style>
-:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2c;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--gold:#e5b95c;--blue:#77a9ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1a2a46 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:16px max(16px,calc((100% - 1050px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:21px;font-weight:800}.brand span{color:var(--gold)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:20px}
-main{max-width:1050px;margin:24px auto;padding:0 16px 40px}.intro h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:0 0 8px}.intro p{color:var(--muted);margin:0 0 20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}.stat,.card{background:linear-gradient(160deg,#141f34,#0f1728);border:1px solid var(--line);border-radius:16px}.stat{padding:10px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{padding:17px}.card h2{font-size:17px;margin:0 0 12px}.drop{border:1.5px dashed #496080;border-radius:13px;min-height:150px;display:grid;place-items:center;text-align:center;padding:15px;background:#0a1323;overflow:hidden}.drop img{max-width:100%;max-height:230px;object-fit:contain;border-radius:9px}.drop strong{display:block}.drop small,.muted{color:var(--muted)}input,select,textarea{width:100%;background:#0b1424;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);font:inherit}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 4px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}button{border:0;border-radius:10px;padding:10px 13px;font:700 13px system-ui;cursor:pointer;background:var(--gold);color:#17120a}button.secondary{background:#22334f;color:var(--text);border:1px solid #354968}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.notice{font-size:12px;color:#e5d19e;background:#302817;border:1px solid #5b4926;padding:10px;border-radius:10px;margin-top:11px}.status{font-size:12px;color:var(--blue);margin-top:8px;white-space:pre-wrap}.collection{margin-top:15px}.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.thumb{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#0b1424}.empty{color:var(--muted);padding:14px 0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.search{max-width:240px}.small{font-size:12px;color:var(--muted)}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:14px}.stats{gap:7px}.stat b{font-size:18px}}
+:root{color-scheme:dark;--bg:#0d1017;--panel:#171c27;--line:#293244;--muted:#9aa6ba;--text:#eef2f8;--accent:#8b9cff;--good:#7ed6b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,sans-serif}
+header{padding:22px 18px 14px;max-width:900px;margin:auto}h1{font-size:25px;margin:0}header p{color:var(--muted);margin:6px 0}
+main{max-width:900px;margin:auto;padding:0 14px 40px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
+button,.filebtn{border:0;border-radius:12px;padding:12px 14px;background:#303b52;color:white;font-weight:650;font-size:15px;cursor:pointer;text-align:center}
+button.primary{background:var(--accent);color:#101321}button.secondary{background:#252e40}button.danger{background:#522d38}
+input,textarea,select{width:100%;margin:6px 0 12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0e1420;color:var(--text);font:inherit}
+label{font-size:13px;color:var(--muted)}.hint{color:var(--muted);font-size:13px;line-height:1.45}
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.preview figure{margin:0}.preview img{width:100%;aspect-ratio:1.5;object-fit:contain;background:#0a0d13;border-radius:12px}.preview figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.status{padding:11px;border-radius:10px;background:#202a3a;color:#cbd5e6;margin:10px 0;font-size:14px}.coin{border-top:1px solid var(--line);padding:12px 0}.coin:first-child{border:0}.coin strong{display:block}.coin small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}.preview{grid-template-columns:1fr 1fr}}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </style></head>
 <body>
-<header><div class="brand">🪙 Coin<span>Scanner</span> AI</div><div class="tag">PWA · v0.4</div></header>
+<header><h1>🪙 CoinScanner AI</h1><p>Каталог монет и подготовка к распознаванию по фото · v0.5 beta</p></header>
 <main>
-<section class="intro"><h1>Твоя коллекция.<br><span style="color:var(--gold)">В одном месте.</span></h1><p>Каталог монет и бесплатное распознавание надписей прямо в браузере.</p></section>
-<div class="stats"><div class="stat"><b id="count">0</b><span>Монет</span></div><div class="stat"><b id="countries">0</b><span>Стран / государств</span></div><div class="stat"><b id="silver">0</b><span>Монет с серебром</span></div></div>
-<div class="grid">
-<section class="card"><h2>① Фото и анализ</h2>
-<div class="actions"><button id="cameraBtn">📷 Сфотографировать</button><button class="secondary" id="galleryBtn">🖼️ Галерея</button></div>
-<input id="camera" type="file" accept="image/*" capture="environment" hidden><input id="gallery" type="file" accept="image/*" hidden>
-<div class="drop" style="margin-top:10px"><div id="placeholder"><div style="font-size:36px">🪙</div><strong>Фото монеты появится здесь</strong><small>Лучше фотографировать аверс и реверс отдельно, при хорошем освещении.</small></div><img id="preview" hidden alt="Предпросмотр монеты"></div>
-<div class="actions"><button id="analyze">Распознать надписи бесплатно</button></div>
-<div id="status" class="status">При первом запуске потребуется интернет для загрузки OCR-модели.</div>
-<label>Распознанный текст</label><textarea id="ocrText" rows="4" placeholder="Здесь появятся буквы и цифры, найденные на монете..."></textarea>
-<div class="notice"><b>Важно:</b> эта версия распознаёт текст на фото (OCR), а не определяет монету по внешнему виду. Она не подтверждает подлинность, металл, правителя или рыночную цену. Результаты OCR могут содержать ошибки.</div>
+<section class="panel">
+<h2>1. Фотографии монеты</h2>
+<div class="row"><label class="filebtn">Лицевая сторона<input id="front" type="file" accept="image/*" capture="environment" hidden></label><label class="filebtn">Оборотная сторона<input id="back" type="file" accept="image/*" capture="environment" hidden></label></div>
+<div class="preview"><figure><img id="frontPreview" alt="Лицевая сторона"><figcaption>Аверс</figcaption></figure><figure><img id="backPreview" alt="Оборотная сторона"><figcaption>Реверс</figcaption></figure></div>
+<div class="status" id="status">Добавь фото обеих сторон. Если есть только одно, можно продолжить.</div>
+<button class="primary" id="analyze">Анализировать монету</button>
+<p class="hint">В этой сборке готов интерфейс для подключения модели компьютерного зрения. Сам по себе статический сайт не имеет подключённой ИИ-модели, поэтому не будет выдумывать результат. Для настоящего распознавания нужен защищённый серверный адрес модели.</p>
 </section>
-<section class="card"><h2>② Паспорт монеты</h2><div class="fields">
-<div><label>Страна / государство</label><input id="country" placeholder="Пруссия"></div><div><label>Год</label><input id="year" placeholder="1876"></div>
-<div><label>Номинал</label><input id="denom" placeholder="2 Mark"></div><div><label>Металл</label><select id="metal"><option value="">Неизвестен</option><option>Медь</option><option>Бронза</option><option>Никель</option><option>Мельхиор</option><option>Серебро</option><option>Золото</option><option>Биметалл</option><option>Другой</option></select></div>
-<div><label>Правитель / эмитент</label><input id="ruler" placeholder="Вильгельм I"></div><div><label>Состояние</label><select id="condition"><option>Не определено</option><option>VF</option><option>XF</option><option>AU</option><option>UNC</option><option>Proof</option></select></div></div>
-<label>Примечания</label><textarea id="notes" rows="2" placeholder="Монетный двор, разновидность, каталог..."></textarea>
-<div class="actions"><button id="save">Сохранить монету</button><button class="secondary" id="reset">Очистить</button></div>
-</section></div>
-<section class="card collection"><div class="toolbar"><h2 style="margin:0">Моя коллекция</h2><input class="search" id="search" placeholder="Поиск по коллекции..."></div>
-<div class="actions"><button class="secondary" id="export">Экспорт резервной копии</button><button class="secondary" id="importBtn">Импорт копии</button><input id="importFile" type="file" accept="application/json" hidden></div>
-<div class="notice">Данные хранятся в браузере этого устройства. Перед крупными обновлениями экспортируй JSON. Для переноса на другое устройство используй импорт.</div>
-<div id="items" class="empty">Пока коллекция пуста.</div></section>
-</main><footer style="max-width:1050px;margin:auto;padding:0 16px 25px;color:#71829d;font-size:11px">CoinScanner AI v0.4 · OCR выполняется на устройстве через Tesseract.js. Фото не отправляется на сервер приложения.</footer>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<section class="panel">
+<h2>2. Данные монеты</h2>
+<div class="grid">
+<div><label>Страна / государство</label><input id="country" placeholder="Например, Пруссия"></div>
+<div><label>Номинал</label><input id="denom" placeholder="Например, 2 марки"></div>
+<div><label>Год</label><input id="year" inputmode="numeric" placeholder="1876"></div>
+<div><label>Правитель / эмитент</label><input id="ruler" placeholder="Вильгельм I"></div>
+<div><label>Монетный двор</label><input id="mint" placeholder="A (Берлин)"></div>
+<div><label>Металл / проба</label><input id="metal" placeholder="Серебро 900"></div>
+</div>
+<label>Историческая справка / примечания</label><textarea id="notes" rows="3" placeholder="Надписи, разновидность, состояние, источник атрибуции..."></textarea>
+<div class="row"><button class="primary" id="save">Сохранить в коллекцию</button><button class="secondary" id="clear">Очистить форму</button></div>
+</section>
+<section class="panel">
+<h2>3. Моя коллекция</h2><input id="search" placeholder="Поиск по коллекции">
+<div id="collection"></div>
+<div class="row"><button class="secondary" id="export">Экспорт JSON</button><label class="filebtn">Импорт JSON<input id="import" type="file" accept="application/json" hidden></label></div>
+</section>
+<section class="panel">
+<h2>Подключение ИИ (для следующего этапа)</h2>
+<label>Защищённый API endpoint</label><input id="endpoint" placeholder="https://ваш-сервер.example/analyze">
+<button class="secondary" id="saveEndpoint">Сохранить адрес на этом устройстве</button>
+<p class="hint">Не вставляй сюда секретные API-ключи. Ключ должен храниться на сервере, а не в GitHub или в браузере. Без настроенного endpoint кнопка анализа честно сообщит, что распознавание ещё не подключено.</p>
+</section>
+</main>
 <script>
-const $=id=>document.getElementById(id);let imageData="",coins=[],worker=null;
-try{coins=JSON.parse(localStorage.getItem("coinscanner_coins")||"[]")}catch(e){coins=[]}
-function persist(){try{localStorage.setItem("coinscanner_coins",JSON.stringify(coins));render()}catch(e){alert("Память браузера заполнена. Экспортируй коллекцию и уменьши размер фотографий.")}}
-function render(){$("count").textContent=coins.length;$("countries").textContent=new Set(coins.map(c=>c.country).filter(Boolean)).size;$("silver").textContent=coins.filter(c=>c.metal==="Серебро").length;const q=$("search").value.toLowerCase(),box=$("items");box.innerHTML="";const shown=coins.map((c,i)=>({...c,_i:i})).filter(c=>[c.country,c.year,c.denom,c.metal,c.ruler,c.notes].join(" ").toLowerCase().includes(q));if(!shown.length){box.className="empty";box.textContent=coins.length?"Ничего не найдено.":"Пока коллекция пуста.";return}box.className="";shown.slice().reverse().forEach(c=>{const row=document.createElement("div");row.className="item";const img=document.createElement("img");img.className="thumb";if(c.image)img.src=c.image;else img.style.visibility="hidden";row.append(img);const info=document.createElement("div");info.style.flex="1";const b=document.createElement("b");b.textContent=[c.country,c.year,c.denom].filter(Boolean).join(" · ")||"Монета без названия";const small=document.createElement("div");small.className="muted";small.textContent=[c.metal,c.ruler,c.condition].filter(Boolean).join(" · ");info.append(b,small);row.append(info);const del=document.createElement("button");del.className="secondary";del.textContent="Удалить";del.onclick=()=>{if(confirm("Удалить эту монету?")){coins.splice(c._i,1);persist()}};row.append(del);box.append(row)})}
-function clearPhoto(){imageData="";$("preview").hidden=true;$("preview").src="";$("placeholder").hidden=false;$("camera").value="";$("gallery").value=""}
-function clearForm(){["country","year","denom","metal","ruler","condition","notes","ocrText"].forEach(id=>$(id).value="");clearPhoto();$("status").textContent=""}
-function loadPhoto(file){if(!file)return;if(file.size>8*1024*1024){alert("Фото больше 8 МБ. Выбери файл поменьше.");return}const r=new FileReader();r.onload=()=>{imageData=r.result;$("preview").src=imageData;$("preview").hidden=false;$("placeholder").hidden=true;$("status").textContent="Фото загружено. Можно запускать распознавание надписей."};r.readAsDataURL(file)}
-$("cameraBtn").onclick=()=>$("camera").click();$("galleryBtn").onclick=()=>$("gallery").click();
-$("camera").onchange=e=>loadPhoto(e.target.files[0]);$("gallery").onchange=e=>loadPhoto(e.target.files[0]);
-$("analyze").onclick=async()=>{if(!imageData){alert("Сначала сфотографируй монету или выбери фото из галереи.");return}if(!window.Tesseract){$("status").textContent="Не удалось загрузить OCR-библиотеку. Проверь интернет и обнови страницу.";return}const btn=$("analyze");btn.disabled=true;try{$("status").textContent="Загружаю бесплатную модель распознавания…";if(!worker)worker=await Tesseract.createWorker("eng");$("status").textContent="Анализирую изображение. Это может занять некоторое время на телефоне…";const result=await worker.recognize(imageData);const text=(result.data.text||"").trim();$("ocrText").value=text||"Текст не найден. Попробуй более резкое фото при хорошем освещении.";const years=[...text.matchAll(/\b(1[5-9]\d{2}|20\d{2})\b/g)].map(m=>m[0]);if(years.length&&!$("year").value)$("year").value=years[0];$("status").textContent=text?"Готово. Проверь распознанные символы вручную.":"Надписи не удалось уверенно прочитать."; }catch(e){$("status").textContent="Ошибка распознавания: "+e.message+" Проверь подключение к интернету."}finally{btn.disabled=false}};
-$("save").onclick=()=>{if(!imageData&&!$("country").value.trim()&&!$("denom").value.trim()){alert("Добавь фото или название монеты.");return}coins.push({image:imageData,country:$("country").value.trim(),year:$("year").value.trim(),denom:$("denom").value.trim(),metal:$("metal").value,ruler:$("ruler").value.trim(),condition:$("condition").value,notes:[$("notes").value.trim(),$("ocrText").value.trim()?"OCR: "+$("ocrText").value.trim():""].filter(Boolean).join("\n")});persist();clearForm();$("status").textContent="Монета сохранена на этом устройстве."};
-$("reset").onclick=clearForm;$("search").oninput=render;
-$("export").onclick=()=>{const blob=new Blob([JSON.stringify({app:"CoinScanner AI",version:4,coins},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="coinscanner-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),incoming=Array.isArray(d)?d:d.coins;if(!Array.isArray(incoming))throw Error("Формат файла не распознан");if(!confirm("Заменить текущую коллекцию данными из файла?"))return;coins=incoming;persist();alert("Импортировано монет: "+coins.length)}catch(err){alert("Не удалось импортировать: "+err.message)}};r.readAsText(f);e.target.value=""};
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});render();
+const $=id=>document.getElementById(id);
+let frontData="",backData="";
+const KEY="coinscanner_coins", EP="coinscanner_endpoint";
+function readCoins(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}}
+function fileToData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+async function setPhoto(input,preview,side){const f=input.files[0];if(!f)return; if(f.size>12*1024*1024){$("status").textContent="Файл больше 12 МБ. Выбери фото поменьше.";return}
+const data=await fileToData(f);if(side==="front")frontData=data;else backData=data;$(preview).src=data;$("status").textContent="Фото загружено. Можно добавить вторую сторону."}
+$("front").addEventListener("change",()=>setPhoto($("front"),"frontPreview","front"));
+$("back").addEventListener("change",()=>setPhoto($("back"),"backPreview","back"));
+$("analyze").onclick=async()=>{
+ const endpoint=localStorage.getItem(EP)||"";
+ if(!frontData&&!backData){$("status").textContent="Сначала добавь хотя бы одну фотографию.";return}
+ if(!endpoint){$("status").textContent="ИИ пока не подключён: фотографии готовы, но нужен защищённый серверный endpoint. Ничего не отправлено.";return}
+ $("status").textContent="Отправляю фотографии на настроенный сервер...";
+ try{
+  const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({front:frontData,back:backData,language:"ru",task:"Identify this coin. Return JSON with country, denomination, year, ruler, mint, metal, historical_context, confidence, uncertainties. Do not guess; use null for unknown fields."})});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const d=await res.json();
+  for(const [id,key] of [["country","country"],["denom","denomination"],["year","year"],["ruler","ruler"],["mint","mint"],["metal","metal"],["notes","historical_context"]])if(d[key]!=null)$(id).value=d[key];
+  $("status").textContent="Ответ модели получен. Уверенность: "+(d.confidence??"не указана")+". Проверь атрибуцию перед сохранением.";
+ }catch(e){$("status").textContent="Не удалось связаться с сервером: "+e.message+". Проверь адрес и настройки сервера."}
+};
+$("saveEndpoint").onclick=()=>{localStorage.setItem(EP,$("endpoint").value.trim());$("status").textContent="Адрес сервера сохранён только в этом браузере."};
+$("endpoint").value=localStorage.getItem(EP)||"";
+$("save").onclick=()=>{
+ const coin={id:Date.now(),front:frontData,back:backData,country:$("country").value.trim(),denom:$("denom").value.trim(),year:$("year").value.trim(),ruler:$("ruler").value.trim(),mint:$("mint").value.trim(),metal:$("metal").value.trim(),notes:$("notes").value.trim(),added:new Date().toISOString()};
+ if(!coin.country&&!coin.denom&&!coin.year&&!coin.front&&!coin.back){$("status").textContent="Добавь фото или хотя бы одно поле.";return}
+ const a=readCoins();a.unshift(coin);localStorage.setItem(KEY,JSON.stringify(a));render();$("status").textContent="Монета сохранена в этом браузере.";
+};
+$("clear").onclick=()=>{["country","denom","year","ruler","mint","metal","notes"].forEach(id=>$(id).value="");frontData=backData="";$("frontPreview").removeAttribute("src");$("backPreview").removeAttribute("src");$("front").value="";$("back").value="";$("status").textContent="Форма очищена."};
+function render(){const q=$("search").value.toLowerCase();const a=readCoins().filter(c=>[c.country,c.denom,c.year,c.ruler,c.mint,c.metal,c.notes].join(" ").toLowerCase().includes(q));$("collection").innerHTML=a.length?a.map(c=>`<div class="coin"><strong>${esc([c.year,c.denom,c.country].filter(Boolean).join(" · ")||"Монета без названия")}</strong><small>${esc([c.ruler,c.mint,c.metal].filter(Boolean).join(" · "))}</small><div class="row" style="margin-top:8px">${c.front?`<img src="${c.front}" style="width:76px;height:60px;object-fit:contain">`:""}${c.back?`<img src="${c.back}" style="width:76px;height:60px;object-fit:contain">`:""}</div><button class="danger" data-del="${c.id}" style="margin-top:8px">Удалить</button></div>`).join(""):"<p class='hint'>Пока нет сохранённых монет.</p>";document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{localStorage.setItem(KEY,JSON.stringify(readCoins().filter(c=>c.id!=b.dataset.del)));render()})}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("search").oninput=render;
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(readCoins(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="coinscanner-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("import").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;localStorage.setItem(KEY,JSON.stringify(arr.concat(readCoins())));render();$("status").textContent="Импорт завершён."}catch{$("status").textContent="Не удалось прочитать JSON-файл."}};
+render();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
