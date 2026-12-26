@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e1b"><meta name="description" content="Личный каталог нумизматической коллекции">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>CoinScanner AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2c;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--gold:#e5b95c;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1a2a46 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:16px max(16px,calc((100% - 1050px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:21px;font-weight:800}.brand span{color:var(--gold)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:20px}
+main{max-width:1050px;margin:24px auto;padding:0 16px 40px}.intro h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:0 0 8px}.intro p{color:var(--muted);margin:0 0 20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}.stat,.card{background:linear-gradient(160deg,#141f34,#0f1728);border:1px solid var(--line);border-radius:16px}.stat{padding:10px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{padding:17px}.card h2{font-size:17px;margin:0 0 12px}.drop{border:1.5px dashed #496080;border-radius:13px;min-height:170px;display:grid;place-items:center;text-align:center;padding:15px;background:#0a1323;cursor:pointer;overflow:hidden}.drop img{max-width:100%;max-height:230px;object-fit:contain;border-radius:9px}.drop strong{display:block}.drop small,.muted{color:var(--muted)}input,select,textarea{width:100%;background:#0b1424;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);font:inherit}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 4px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}button{border:0;border-radius:10px;padding:10px 13px;font:700 13px system-ui;cursor:pointer;background:var(--gold);color:#17120a}button.secondary{background:#22334f;color:var(--text);border:1px solid #354968}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.notice{font-size:12px;color:#e5d19e;background:#302817;border:1px solid #5b4926;padding:10px;border-radius:10px;margin-top:11px}.status{font-size:12px;color:var(--blue);margin-top:8px;white-space:pre-wrap}.collection{margin-top:15px}.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.thumb{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#0b1424}.empty{color:var(--muted);padding:14px 0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.search{max-width:240px}footer{max-width:1050px;margin:auto;padding:0 16px 25px;color:#71829d;font-size:11px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card{padding:14px}.stats{gap:7px}.stat b{font-size:18px}}
+</style></head>
+<body>
+<header><div class="brand">🪙 Coin<span>Scanner</span> AI</div><div class="tag">PWA · v0.3</div></header>
+<main>
+<section class="intro"><h1>Твоя коллекция.<br><span style="color:var(--gold)">В одном месте.</span></h1><p>Веб-приложение для iPhone и компьютера. Добавляй монеты, веди атрибуцию и переноси каталог между устройствами.</p></section>
+<div class="stats"><div class="stat"><b id="count">0</b><span>Монет</span></div><div class="stat"><b id="countries">0</b><span>Стран / государств</span></div><div class="stat"><b id="silver">0</b><span>Монет с серебром</span></div></div>
+<div class="grid">
+<section class="card"><h2>① Фото монеты</h2><input id="photo" type="file" accept="image/*" capture="environment" hidden>
+<div class="drop" id="drop" role="button" tabindex="0"><div id="placeholder"><div style="font-size:36px">📷</div><strong>Добавить фотографию</strong><small>Сними аверс или реверс сверху</small></div><img id="preview" hidden alt="Предпросмотр монеты"></div>
+<div class="notice">Автоматическое определение монеты пока не подключено. Приложение не будет придумывать атрибуцию по фото. Следующий этап: подключение бесплатного распознавания с проверкой результата.</div><div id="status" class="status"></div>
+</section>
+<section class="card"><h2>② Паспорт монеты</h2><div class="fields">
+<div><label>Страна / государство</label><input id="country" placeholder="Пруссия"></div><div><label>Год</label><input id="year" placeholder="1876"></div>
+<div><label>Номинал</label><input id="denom" placeholder="2 Mark"></div><div><label>Металл</label><select id="metal"><option value="">Неизвестен</option><option>Медь</option><option>Бронза</option><option>Никель</option><option>Мельхиор</option><option>Серебро</option><option>Золото</option><option>Биметалл</option><option>Другой</option></select></div>
+<div><label>Правитель / эмитент</label><input id="ruler" placeholder="Вильгельм I"></div><div><label>Состояние</label><select id="condition"><option>Не определено</option><option>VF</option><option>XF</option><option>AU</option><option>UNC</option><option>Proof</option></select></div></div>
+<label>Примечания</label><textarea id="notes" rows="2" placeholder="Монетный двор, разновидность, каталог..."></textarea>
+<div class="actions"><button id="save">Сохранить монету</button><button class="secondary" id="reset">Очистить</button></div></section>
+</div>
+<section class="card collection"><div class="toolbar"><h2 style="margin:0">Моя коллекция</h2><input class="search" id="search" placeholder="Поиск по коллекции..."></div>
+<div class="actions"><button class="secondary" id="export">Экспорт резервной копии</button><button class="secondary" id="importBtn">Импорт копии</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<div class="notice">Данные пока хранятся отдельно в браузере каждого устройства. Чтобы перенести коллекцию, экспортируй JSON на одном устройстве и импортируй на другом. Автоматическая синхронизация через интернет появится позже.</div>
+<div id="items" class="empty">Пока коллекция пуста.</div></section>
+</main><footer>CoinScanner AI v0.3 · Установка на экран «Домой» доступна после публикации сайта по HTTPS. Работает офлайн после первого открытия, если браузер поддерживает PWA.</footer>
+<script>
+const $=id=>document.getElementById(id);let imageData="",coins=[];
+try{coins=JSON.parse(localStorage.getItem("coinscanner_coins")||"[]")}catch(e){coins=[]}
+function persist(){try{localStorage.setItem("coinscanner_coins",JSON.stringify(coins));render()}catch(e){alert("Память браузера заполнена. Экспортируй коллекцию и уменьши размер фотографий.")}}
+function render(){ $("count").textContent=coins.length;$("countries").textContent=new Set(coins.map(c=>c.country).filter(Boolean)).size;$("silver").textContent=coins.filter(c=>c.metal==="Серебро").length;const q=$("search").value.toLowerCase(),box=$("items");box.innerHTML="";const shown=coins.map((c,i)=>({...c,_i:i})).filter(c=>[c.country,c.year,c.denom,c.metal,c.ruler,c.notes].join(" ").toLowerCase().includes(q));if(!shown.length){box.className="empty";box.textContent=coins.length?"Ничего не найдено.":"Пока коллекция пуста.";return}box.className="";shown.slice().reverse().forEach(c=>{const row=document.createElement("div");row.className="item";const img=document.createElement("img");img.className="thumb";if(c.image)img.src=c.image;else img.style.visibility="hidden";row.append(img);const info=document.createElement("div");info.style.flex="1";const b=document.createElement("b");b.textContent=[c.country,c.year,c.denom].filter(Boolean).join(" · ")||"Монета без названия";const small=document.createElement("div");small.className="muted";small.textContent=[c.metal,c.ruler,c.condition].filter(Boolean).join(" · ");info.append(b,small);row.append(info);const del=document.createElement("button");del.className="secondary";del.textContent="Удалить";del.onclick=()=>{if(confirm("Удалить эту монету?")){coins.splice(c._i,1);persist()}};row.append(del);box.append(row)})}
+function clearPhoto(){imageData="";$("preview").hidden=true;$("preview").src="";$("placeholder").hidden=false;$("photo").value=""}
+function clearForm(){["country","year","denom","metal","ruler","condition","notes"].forEach(id=>$(id).value="");clearPhoto()}
+$("drop").onclick=()=>$("photo").click();$("drop").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("photo").click()}};
+$("photo").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>6*1024*1024){alert("Фото больше 6 МБ. Выбери файл поменьше.");return}const r=new FileReader();r.onload=()=>{imageData=r.result;$("preview").src=imageData;$("preview").hidden=false;$("placeholder").hidden=true};r.readAsDataURL(f)};
+$("save").onclick=()=>{if(!imageData&&!$("country").value.trim()&&!$("denom").value.trim()){alert("Добавь фото или название монеты.");return}coins.push({image:imageData,country:$("country").value.trim(),year:$("year").value.trim(),denom:$("denom").value.trim(),metal:$("metal").value,ruler:$("ruler").value.trim(),condition:$("condition").value,notes:$("notes").value.trim()});persist();clearForm();$("status").textContent="Монета сохранена на этом устройстве."};
+$("reset").onclick=clearForm;$("search").oninput=render;
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify({app:"CoinScanner AI",version:3,coins},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="coinscanner-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),incoming=Array.isArray(d)?d:d.coins;if(!Array.isArray(incoming))throw Error("Формат файла не распознан");if(!confirm("Заменить текущую коллекцию данными из файла?"))return;coins=incoming;persist();alert("Импортировано монет: "+coins.length)}catch(err){alert("Не удалось импортировать: "+err.message)}};r.readAsText(f);e.target.value=""};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script></body></html>

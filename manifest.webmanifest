@@ -1,0 +1,17 @@
+{
+  "name": "CoinScanner AI",
+  "short_name": "CoinScanner",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090e1b",
+  "theme_color": "#090e1b",
+  "description": "Личный каталог нумизматической коллекции",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
